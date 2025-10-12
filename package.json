@@ -10,7 +10,8 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d .",
     "lint": "eslint \"src/**/*.ts\"",
-    "lint:fix": "eslint \"src/**/*.ts\" --fix"
+    "lint:fix": "eslint \"src/**/*.ts\" --fix",
+    "test": "mocha --require ts-node/register \"test/**/*.test.ts\""
   },
   "repository": {
     "type": "git",
@@ -18,12 +19,18 @@
   },
   "private": true,
   "devDependencies": {
+    "@types/chai": "^5.2.2",
+    "@types/jest": "^30.0.0",
+    "@types/mocha": "^10.0.10",
     "@typescript-eslint/eslint-plugin": "^8.46.0",
     "@typescript-eslint/parser": "^8.46.0",
+    "chai": "^6.2.0",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^10.1.8",
     "gh-pages": "^6.3.0",
+    "mocha": "^11.7.4",
     "ts-loader": "^9.5.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.5.4",
     "webpack": "^5.94.0",
     "webpack-cli": "^5.1.4",
