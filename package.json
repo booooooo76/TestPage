@@ -12,11 +12,10 @@
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "prepare": "husky"
-  },
-  "lint-staged": {
+  },"lint-staged": {
   "*.ts": [
     "eslint --fix",
-    "prettier --write"
+    "npx prettier --write"
   ]
 },
   "repository": {
