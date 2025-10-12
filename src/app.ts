@@ -24,7 +24,6 @@ class App {
         this.renderBooks();
         this.renderUsers();
     }
-
     private setupEventListeners(): void {
         // Add book form
         const bookForm = document.getElementById('addBookForm');
