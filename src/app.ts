@@ -1,7 +1,7 @@
-import {Book, User} from './models';
-import {LibraryService} from './services';
-import {Validation} from './validation';
-import {Modal} from './modal';
+import { Book, User } from './models';
+import { LibraryService } from './services';
+import { Validation } from './validation';
+import { Modal } from './modal';
 
 class App {
     private libraryService: LibraryService;
@@ -84,7 +84,7 @@ class App {
 
     private handleAddBook(e: Event): void {
         e.preventDefault();
-        
+
         const titleInput = document.getElementById('bookTitle') as HTMLInputElement;
         const authorInput = document.getElementById('bookAuthor') as HTMLInputElement;
         const yearInput = document.getElementById('bookYear') as HTMLInputElement;
@@ -97,7 +97,7 @@ class App {
 
         // Validate form
         const validation = Validation.validateBookForm(title, author, year);
-        
+
         // Clear previous errors
         this.clearFormErrors('addBookForm');
 
@@ -117,7 +117,7 @@ class App {
 
         // Add book
         const book = this.libraryService.addBook(title, author, parseInt(year, 10));
-        
+
         // Clear form
         titleInput.value = '';
         authorInput.value = '';
@@ -126,14 +126,14 @@ class App {
         // Reset to first page and render books
         this.currentBookPage = 1;
         this.renderBooks();
-        
+
         // Show success message
         this.modal.showSuccess(`Книга "${book.getTitle()}" успішно додана!`);
     }
 
     private handleAddUser(e: Event): void {
         e.preventDefault();
-        
+
         const nameInput = document.getElementById('userName') as HTMLInputElement;
         const idInput = document.getElementById('userId') as HTMLInputElement;
 
@@ -144,7 +144,7 @@ class App {
 
         // Validate form
         const validation = Validation.validateUserForm(id, name);
-        
+
         // Clear previous errors
         this.clearFormErrors('addUserForm');
 
@@ -161,7 +161,7 @@ class App {
 
         // Add user
         const user = this.libraryService.addUser(id, name);
-        
+
         if (!user) {
             this.showFieldError(idInput, 'Користувач з таким ID вже існує');
             return;
@@ -174,7 +174,7 @@ class App {
         // Reset to first page and render users
         this.currentUserPage = 1;
         this.renderUsers();
-        
+
         // Show success message
         this.modal.showSuccess(`Користувач ${user.getName()} успішно доданий!`);
     }
@@ -208,7 +208,9 @@ class App {
             if (selectedUserId) {
                 const user = this.libraryService.findUserById(selectedUserId);
                 if (user && !user.canBorrowMore()) {
-                    this.modal.showWarning(`Користувач ${user.getName()} вже позичив максимальну кількість книг (3). Поверніть хоча б одну книгу перед тим як позичити нову.`);
+                    this.modal.showWarning(
+                        `Користувач ${user.getName()} вже позичив максимальну кількість книг (3). Поверніть хоча б одну книгу перед тим як позичити нову.`
+                    );
                     return;
                 }
 
@@ -263,7 +265,7 @@ class App {
 
         const totalBooks = books.length;
         const totalPages = Math.ceil(totalBooks / this.itemsPerPage);
-        
+
         // Adjust current page if needed
         if (this.currentBookPage > totalPages && totalPages > 0) {
             this.currentBookPage = totalPages;
@@ -276,20 +278,22 @@ class App {
 
         // Render books
         if (booksToShow.length === 0) {
-            const noBooksMessage = this.bookSearchTerm 
+            const noBooksMessage = this.bookSearchTerm
                 ? '<p class="text-muted text-center">Книги за вашим запитом не знайдено</p>'
                 : '<p class="text-muted text-center">Немає доданих книг</p>';
             container.innerHTML = noBooksMessage;
         } else {
             container.innerHTML = '';
-            
-            booksToShow.forEach(book => {
+
+            booksToShow.forEach((book) => {
                 const bookCard = document.createElement('div');
                 bookCard.className = 'col-md-4 mb-3';
-                
+
                 const isBorrowed = book.isBorrowed;
-                const user = book.borrowedBy ? this.libraryService.findUserById(book.borrowedBy) : null;
-                
+                const user = book.borrowedBy
+                    ? this.libraryService.findUserById(book.borrowedBy)
+                    : null;
+
                 bookCard.innerHTML = `
                     <div class="card book-card ${isBorrowed ? 'borrowed' : ''}" style="position: relative;">
                         ${isBorrowed ? '<span class="badge bg-danger badge-borrowed">Позичена</span>' : ''}
@@ -311,18 +315,18 @@ class App {
                         </div>
                     </div>
                 `;
-                
+
                 const borrowButton = bookCard.querySelector('.borrow-btn');
                 const deleteButton = bookCard.querySelector('.delete-btn');
-                
+
                 if (borrowButton) {
                     borrowButton.addEventListener('click', () => this.handleBookClick(book));
                 }
-                
+
                 if (deleteButton) {
                     deleteButton.addEventListener('click', () => this.handleDeleteBook(book));
                 }
-                
+
                 container.appendChild(bookCard);
             });
         }
@@ -344,7 +348,7 @@ class App {
 
         const totalUsers = users.length;
         const totalPages = Math.ceil(totalUsers / this.itemsPerPage);
-        
+
         // Adjust current page if needed
         if (this.currentUserPage > totalPages && totalPages > 0) {
             this.currentUserPage = totalPages;
@@ -363,14 +367,14 @@ class App {
             container.innerHTML = noUsersMessage;
         } else {
             container.innerHTML = '';
-            
-            usersToShow.forEach(user => {
+
+            usersToShow.forEach((user) => {
                 const userCard = document.createElement('div');
                 userCard.className = 'col-md-4 mb-3';
-                
+
                 const borrowedCount = user.getBorrowedBooksCount();
                 const canBorrowMore = user.canBorrowMore();
-                
+
                 userCard.innerHTML = `
                     <div class="card user-card">
                         <div class="card-body">
@@ -387,12 +391,12 @@ class App {
                         </div>
                     </div>
                 `;
-                
+
                 const deleteButton = userCard.querySelector('.delete-user-btn');
                 if (deleteButton && borrowedCount === 0) {
                     deleteButton.addEventListener('click', () => this.handleDeleteUser(user));
                 }
-                
+
                 container.appendChild(userCard);
             });
         }
@@ -401,7 +405,12 @@ class App {
         this.renderPagination(paginationContainer, this.currentUserPage, totalPages, 'user');
     }
 
-    private renderPagination(container: HTMLElement, currentPage: number, totalPages: number, type: 'book' | 'user'): void {
+    private renderPagination(
+        container: HTMLElement,
+        currentPage: number,
+        totalPages: number,
+        type: 'book' | 'user'
+    ): void {
         if (totalPages <= 1) {
             container.innerHTML = '';
             return;
@@ -447,7 +456,7 @@ class App {
 
         // Add event listeners to pagination links
         const pageLinks = container.querySelectorAll('.page-link');
-        pageLinks.forEach(link => {
+        pageLinks.forEach((link) => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const page = parseInt(link.getAttribute('data-page') || '1');
@@ -473,9 +482,9 @@ class App {
     private clearFormErrors(formId: string): void {
         const form = document.getElementById(formId);
         if (!form) return;
-        
+
         const inputs = form.querySelectorAll('.form-control');
-        inputs.forEach(input => {
+        inputs.forEach((input) => {
             input.classList.remove('is-invalid');
         });
     }
