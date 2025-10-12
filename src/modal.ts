@@ -27,9 +27,9 @@ export class Modal {
 
             if (messageEl && selectEl && confirmBtn) {
                 messageEl.textContent = `Ви хочете позичити книгу "${bookTitle}"?`;
-                
+
                 selectEl.innerHTML = '<option value="">Оберіть користувача</option>';
-                users.forEach(user => {
+                users.forEach((user) => {
                     const option = document.createElement('option');
                     option.value = user.id;
                     option.textContent = `${user.name} (Позичено книг: ${user.borrowedBooks.length}/3)`;
@@ -47,12 +47,16 @@ export class Modal {
                 // Handle modal close
                 const handleClose = () => {
                     confirmBtn.removeEventListener('click', handleConfirm);
-                    document.getElementById('borrowModal')?.removeEventListener('hidden.bs.modal', handleClose);
+                    document
+                        .getElementById('borrowModal')
+                        ?.removeEventListener('hidden.bs.modal', handleClose);
                     resolve(null);
                 };
 
                 confirmBtn.addEventListener('click', handleConfirm);
-                document.getElementById('borrowModal')?.addEventListener('hidden.bs.modal', handleClose);
+                document
+                    .getElementById('borrowModal')
+                    ?.addEventListener('hidden.bs.modal', handleClose);
             }
 
             this.borrowModal.show();
@@ -77,12 +81,16 @@ export class Modal {
                 // Handle modal close
                 const handleClose = () => {
                     confirmBtn.removeEventListener('click', handleConfirm);
-                    document.getElementById('returnModal')?.removeEventListener('hidden.bs.modal', handleClose);
+                    document
+                        .getElementById('returnModal')
+                        ?.removeEventListener('hidden.bs.modal', handleClose);
                     resolve(false);
                 };
 
                 confirmBtn.addEventListener('click', handleConfirm);
-                document.getElementById('returnModal')?.addEventListener('hidden.bs.modal', handleClose);
+                document
+                    .getElementById('returnModal')
+                    ?.addEventListener('hidden.bs.modal', handleClose);
             }
 
             this.returnModal.show();

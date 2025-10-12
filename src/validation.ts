@@ -1,21 +1,21 @@
 export class Validation {
     static validateBookTitle(title: string): { isValid: boolean; error?: string } {
         if (!title || title.trim().length === 0) {
-            return { isValid: false, error: 'Назва книги обов\'язкова' };
+            return { isValid: false, error: "Назва книги обов'язкова" };
         }
         return { isValid: true };
     }
 
     static validateBookAuthor(author: string): { isValid: boolean; error?: string } {
         if (!author || author.trim().length === 0) {
-            return { isValid: false, error: 'Автор обов\'язковий' };
+            return { isValid: false, error: "Автор обов'язковий" };
         }
         return { isValid: true };
     }
 
     static validateBookYear(year: string): { isValid: boolean; error?: string } {
         if (!year || year.trim().length === 0) {
-            return { isValid: false, error: 'Рік видання обов\'язковий' };
+            return { isValid: false, error: "Рік видання обов'язковий" };
         }
 
         // Перевірка, що це тільки цифри
@@ -26,7 +26,7 @@ export class Validation {
         // Перевірка на валідний рік (від 1000 до поточного року)
         const yearNum = parseInt(year, 10);
         const currentYear = new Date().getFullYear();
-        
+
         if (yearNum < 1000 || yearNum > currentYear) {
             return { isValid: false, error: `Рік має бути між 1000 та ${currentYear}` };
         }
@@ -36,14 +36,14 @@ export class Validation {
 
     static validateUserName(name: string): { isValid: boolean; error?: string } {
         if (!name || name.trim().length === 0) {
-            return { isValid: false, error: 'Ім\'я користувача обов\'язкове' };
+            return { isValid: false, error: "Ім'я користувача обов'язкове" };
         }
         return { isValid: true };
     }
 
     static validateUserId(id: string): { isValid: boolean; error?: string } {
         if (!id || id.trim().length === 0) {
-            return { isValid: false, error: 'ID користувача обов\'язковий' };
+            return { isValid: false, error: "ID користувача обов'язковий" };
         }
 
         // Перевірка, що це тільки цифри
@@ -54,9 +54,13 @@ export class Validation {
         return { isValid: true };
     }
 
-    static validateBookForm(title: string, author: string, year: string): { 
-        isValid: boolean; 
-        errors: { [key: string]: string } 
+    static validateBookForm(
+        title: string,
+        author: string,
+        year: string
+    ): {
+        isValid: boolean;
+        errors: { [key: string]: string };
     } {
         const errors: { [key: string]: string } = {};
 
@@ -77,13 +81,16 @@ export class Validation {
 
         return {
             isValid: Object.keys(errors).length === 0,
-            errors
+            errors,
         };
     }
 
-    static validateUserForm(id: string, name: string): { 
-        isValid: boolean; 
-        errors: { [key: string]: string } 
+    static validateUserForm(
+        id: string,
+        name: string
+    ): {
+        isValid: boolean;
+        errors: { [key: string]: string };
     } {
         const errors: { [key: string]: string } = {};
 
@@ -99,7 +106,7 @@ export class Validation {
 
         return {
             isValid: Object.keys(errors).length === 0,
-            errors
+            errors,
         };
     }
 }

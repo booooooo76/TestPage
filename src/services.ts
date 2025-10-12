@@ -1,6 +1,6 @@
-import {Book, User, IBook, IUser} from './models';
-import {Library} from './library';
-import {Storage} from './storage';
+import { Book, User, IBook, IUser } from './models';
+import { Library } from './library';
+import { Storage } from './storage';
 
 export class LibraryService {
     private booksLibrary: Library<Book>;
@@ -30,7 +30,7 @@ export class LibraryService {
 
     deleteBook(bookId: string): { success: boolean; message: string } {
         const book = this.findBookById(bookId);
-        
+
         if (!book) {
             return { success: false, message: 'Книгу не знайдено' };
         }
@@ -39,7 +39,7 @@ export class LibraryService {
             return { success: false, message: 'Не можна видалити позичену книгу' };
         }
 
-        const bookIndex = this.booksLibrary.findIndex(b => b.id === bookId);
+        const bookIndex = this.booksLibrary.findIndex((b) => b.id === bookId);
         if (bookIndex !== -1) {
             this.booksLibrary.remove(bookIndex);
             this.saveToStorage();
@@ -73,16 +73,19 @@ export class LibraryService {
 
     deleteUser(userId: string): { success: boolean; message: string } {
         const user = this.findUserById(userId);
-        
+
         if (!user) {
             return { success: false, message: 'Користувача не знайдено' };
         }
 
         if (user.getBorrowedBooksCount() > 0) {
-            return { success: false, message: 'Не можна видалити користувача з позиченими книгами' };
+            return {
+                success: false,
+                message: 'Не можна видалити користувача з позиченими книгами',
+            };
         }
 
-        const userIndex = this.usersLibrary.findIndex(u => u.id === userId);
+        const userIndex = this.usersLibrary.findIndex((u) => u.id === userId);
         if (userIndex !== -1) {
             this.usersLibrary.remove(userIndex);
             this.saveToStorage();
@@ -97,9 +100,10 @@ export class LibraryService {
         const term = searchTerm.toLowerCase().trim();
         if (!term) return this.getBooks();
 
-        return this.booksLibrary.findAll((book) => 
-            book.getTitle().toLowerCase().includes(term) ||
-            book.getAuthor().toLowerCase().includes(term)
+        return this.booksLibrary.findAll(
+            (book) =>
+                book.getTitle().toLowerCase().includes(term) ||
+                book.getAuthor().toLowerCase().includes(term)
         );
     }
 
@@ -107,9 +111,10 @@ export class LibraryService {
         const term = searchTerm.toLowerCase().trim();
         if (!term) return this.getUsers();
 
-        return this.usersLibrary.findAll((user) => 
-            user.getName().toLowerCase().includes(term) ||
-            user.getId().toLowerCase().includes(term)
+        return this.usersLibrary.findAll(
+            (user) =>
+                user.getName().toLowerCase().includes(term) ||
+                user.getId().toLowerCase().includes(term)
         );
     }
 
@@ -130,14 +135,20 @@ export class LibraryService {
         }
 
         if (!user.canBorrowMore()) {
-            return { success: false, message: 'Користувач вже позичив максимальну кількість книг (3)' };
+            return {
+                success: false,
+                message: 'Користувач вже позичив максимальну кількість книг (3)',
+            };
         }
 
         book.borrow(userId);
         user.borrowBook(bookId);
         this.saveToStorage();
 
-        return { success: true, message: `Книга "${book.getTitle()}" успішно позичена користувачу ${user.getName()}` };
+        return {
+            success: true,
+            message: `Книга "${book.getTitle()}" успішно позичена користувачу ${user.getName()}`,
+        };
     }
 
     returnBook(bookId: string): { success: boolean; message: string } {
@@ -158,11 +169,14 @@ export class LibraryService {
 
         const bookTitle = book.getTitle();
         const userName = user ? user.getName() : 'Невідомий';
-        
+
         book.return();
         this.saveToStorage();
 
-        return { success: true, message: `Книга "${bookTitle}" успішно повернута від користувача ${userName}` };
+        return {
+            success: true,
+            message: `Книга "${bookTitle}" успішно повернута від користувача ${userName}`,
+        };
     }
 
     // Storage methods
