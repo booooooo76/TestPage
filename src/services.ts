@@ -1,6 +1,6 @@
-import {Book, User, IBook, IUser} from './models';
-import {Library} from './library';
-import {Storage} from './storage';
+import { Book, User } from './models';
+import { Library } from './library';
+import { Storage } from './storage';
 
 export class LibraryService {
     private booksLibrary: Library<Book>;

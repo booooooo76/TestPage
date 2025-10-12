@@ -1,5 +1,9 @@
 {
   "parser": "@typescript-eslint/parser",
+  "plugins": [
+    "@typescript-eslint",
+    "chai-friendly"
+  ],
   "extends": [
     "plugin:@typescript-eslint/recommended",
     "prettier"
@@ -9,8 +13,9 @@
     "sourceType": "module"
   },
   "rules": {
-    // Тут можна додавати або перевизначати правила
-    "@typescript-eslint/no-explicit-any": "off", // Приклад: вимикаємо правило
-    "@typescript-eslint/no-var-requires": "off"
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-var-requires": "off",
+    "no-unused-expressions": "off",
+    "@typescript-eslint/no-unused-expressions": "off"
   }
 }
